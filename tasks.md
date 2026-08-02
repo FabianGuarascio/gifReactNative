@@ -9,9 +9,9 @@ Plan para reemplazar la pantalla de bienvenida por defecto con un listado de GIF
 - [x] Crear `.env.example` (sin la key real) para referencia.
 
 ## 2. Capa de datos (`src/api/giphy.ts`)
-- [ ] Función `fetchTrendingGifs(offset: number, limit: number)` que llama a `https://api.giphy.com/v1/gifs/trending`.
-- [ ] Tipar la respuesta de Giphy (al menos `id`, `images.fixed_width.url`, `images.fixed_width.width/height`).
-- [ ] Manejo de errores de red/HTTP (status no-2xx).
+- [x] Función `fetchTrendingGifs(offset: number, limit: number)` que llama a `https://api.giphy.com/v1/gifs/trending`.
+- [x] Tipar la respuesta de Giphy (al menos `id`, `images.fixed_width.url`, `images.fixed_width.width/height`).
+- [x] Manejo de errores de red/HTTP (status no-2xx).
 
 ## 3. Hook de paginación (`src/hooks/useGifs.ts`)
 - [ ] Estado: lista acumulada de gifs, `offset`, `loading` (carga inicial), `loadingMore` (paginación), `error`, `hasMore`.
