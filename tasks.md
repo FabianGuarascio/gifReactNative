@@ -14,9 +14,9 @@ Plan para reemplazar la pantalla de bienvenida por defecto con un listado de GIF
 - [x] Manejo de errores de red/HTTP (status no-2xx).
 
 ## 3. Hook de paginación (`src/hooks/useGifs.ts`)
-- [ ] Estado: lista acumulada de gifs, `offset`, `loading` (carga inicial), `loadingMore` (paginación), `error`, `hasMore`.
-- [ ] Función `loadMore()` que evita llamadas duplicadas si ya está cargando o no hay más resultados.
-- [ ] Cortar `hasMore` cuando la respuesta viene vacía.
+- [x] Estado: lista acumulada de gifs, `offset`, `loading` (carga inicial), `loadingMore` (paginación), `error`, `hasMore`.
+- [x] Función `loadMore()` que evita llamadas duplicadas si ya está cargando o no hay más resultados.
+- [x] Cortar `hasMore` cuando la respuesta viene vacía.
 
 ## 4. UI (`src/components/GifItem.tsx` y `src/screens/GifListScreen.tsx`)
 - [ ] `GifItem`: renderiza un GIF con `Image` (RN soporta GIF nativamente), con aspect ratio correcto.
