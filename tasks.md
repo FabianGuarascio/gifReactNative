@@ -19,10 +19,10 @@ Plan para reemplazar la pantalla de bienvenida por defecto con un listado de GIF
 - [x] Cortar `hasMore` cuando la respuesta viene vacía.
 
 ## 4. UI (`src/components/GifItem.tsx` y `src/screens/GifListScreen.tsx`)
-- [ ] `GifItem`: renderiza un GIF con `Image` (RN soporta GIF nativamente), con aspect ratio correcto.
-- [ ] `GifListScreen`: `FlatList` con `numColumns={2}`, `onEndReached` → `loadMore()`, `onEndReachedThreshold={0.5}`.
-- [ ] `ListFooterComponent` con `ActivityIndicator` mientras `loadingMore`.
-- [ ] Estado de carga inicial (spinner de pantalla completa) y estado de error con reintento.
+- [x] `GifItem`: renderiza un GIF con `Image` (RN soporta GIF nativamente), con aspect ratio correcto.
+- [x] `GifListScreen`: `FlatList` con `numColumns={2}`, `onEndReached` → `loadMore()`, `onEndReachedThreshold={0.5}`.
+- [x] `ListFooterComponent` con `ActivityIndicator` mientras `loadingMore`.
+- [x] Estado de carga inicial (spinner de pantalla completa) y estado de error con reintento.
 
 ## 5. Integración
 - [ ] Reemplazar `NewAppScreen` en `App.tsx` por `GifListScreen`.
