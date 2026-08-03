@@ -7,11 +7,17 @@ interface GiphyTrendingResponse {
 
 const GIPHY_BASE_URL = 'https://api.giphy.com/v1/gifs';
 
-export async function fetchTrendingGifs(
-  offset: number,
-  limit: number,
+async function fetchGifs(
+  endpoint: string,
+  params: Record<string, string | number>,
 ): Promise<GiphyGif[]> {
-  const url = `${GIPHY_BASE_URL}/trending?api_key=${GIPHY_API_KEY}&offset=${offset}&limit=${limit}`;
+  const query = new URLSearchParams({
+    api_key: GIPHY_API_KEY,
+    ...Object.fromEntries(
+      Object.entries(params).map(([key, value]) => [key, String(value)]),
+    ),
+  });
+  const url = `${GIPHY_BASE_URL}/${endpoint}?${query.toString()}`;
 
   const response = await fetch(url);
 
@@ -21,4 +27,19 @@ export async function fetchTrendingGifs(
 
   const json: GiphyTrendingResponse = await response.json();
   return json.data;
+}
+
+export function fetchTrendingGifs(
+  offset: number,
+  limit: number,
+): Promise<GiphyGif[]> {
+  return fetchGifs('trending', { offset, limit });
+}
+
+export function fetchSearchGifs(
+  query: string,
+  offset: number,
+  limit: number,
+): Promise<GiphyGif[]> {
+  return fetchGifs('search', { q: query, offset, limit });
 }
