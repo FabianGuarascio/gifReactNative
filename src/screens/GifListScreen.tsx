@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, Text, TextInput, View } from 'react-native';
 import { GifItem } from '../components/GifItem';
 import { useGifs } from '../hooks/useGifs';
 import { GiphyGif } from '../types/giphy.model';
@@ -19,7 +12,7 @@ export function GifListScreen() {
 
   const searchBar = (
     <TextInput
-      style={styles.searchInput}
+      className="m-2 px-3 py-2 border border-[#dcdcdc] rounded-lg text-base"
       placeholder="Buscar GIFs..."
       value={query}
       onChangeText={setQuery}
@@ -31,9 +24,9 @@ export function GifListScreen() {
 
   if (loading) {
     return (
-      <View style={styles.container}>
+      <View className="flex-1">
         {searchBar}
-        <View style={styles.centered}>
+        <View className="flex-1 items-center justify-center p-4">
           <ActivityIndicator size="large" />
         </View>
       </View>
@@ -42,11 +35,11 @@ export function GifListScreen() {
 
   if (error && gifs.length === 0) {
     return (
-      <View style={styles.container}>
+      <View className="flex-1">
         {searchBar}
-        <View style={styles.centered}>
-          <Text style={styles.errorText}>{error}</Text>
-          <Text style={styles.retryText} onPress={loadMore}>
+        <View className="flex-1 items-center justify-center p-4">
+          <Text className="text-[#c0392b] text-center mb-3">{error}</Text>
+          <Text className="text-[#2980b9] font-semibold" onPress={loadMore}>
             Tocá para reintentar
           </Text>
         </View>
@@ -56,10 +49,10 @@ export function GifListScreen() {
 
   if (gifs.length === 0 && query.trim() !== '') {
     return (
-      <View style={styles.container}>
+      <View className="flex-1">
         {searchBar}
-        <View style={styles.centered}>
-          <Text style={styles.errorText}>
+        <View className="flex-1 items-center justify-center p-4">
+          <Text className="text-[#c0392b] text-center mb-3">
             No se encontraron GIFs para "{query.trim()}"
           </Text>
         </View>
@@ -68,62 +61,25 @@ export function GifListScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <View className="flex-1">
       {searchBar}
       <FlatList
-        style={styles.list}
+        className="flex-1"
         data={gifs}
         keyExtractor={(item: GiphyGif) => item.id}
         renderItem={({ item }) => <GifItem gif={item} />}
         numColumns={NUM_COLUMNS}
-        contentContainerStyle={styles.listContent}
+        contentContainerClassName="p-1"
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
         ListFooterComponent={
           loadingMore ? (
-            <ActivityIndicator style={styles.footerSpinner} />
+            <View className="my-4">
+              <ActivityIndicator />
+            </View>
           ) : null
         }
       />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  searchInput: {
-    margin: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderWidth: 1,
-    borderColor: '#dcdcdc',
-    borderRadius: 8,
-    fontSize: 16,
-  },
-  centered: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 16,
-  },
-  errorText: {
-    color: '#c0392b',
-    textAlign: 'center',
-    marginBottom: 12,
-  },
-  retryText: {
-    color: '#2980b9',
-    fontWeight: '600',
-  },
-  list: {
-    flex: 1,
-  },
-  listContent: {
-    padding: 4,
-  },
-  footerSpinner: {
-    marginVertical: 16,
-  },
-});

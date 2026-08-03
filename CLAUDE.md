@@ -30,3 +30,9 @@ This project requires `ANDROID_HOME` (pointing at the Android SDK) and `JAVA_HOM
 - No navigation library, state management library, or HTTP client is installed yet — these get added as part of the GIF feature build-out.
 - TypeScript config extends `@react-native/typescript-config`; Babel uses `@react-native/babel-preset`; Metro uses `@react-native/metro-config` defaults (no custom resolver/transformer config).
 - ESLint extends `@react-native` config; Prettier uses single quotes, trailing commas, and `arrowParens: avoid`.
+
+## Styling
+
+Styling uses **NativeWind** (Tailwind classes via `className`, configured in `tailwind.config.js`/`babel.config.js`/`metro.config.js`, global styles in `global.css`). NativeWind requires `react-native-reanimated` + `react-native-worklets` as native dependencies (see `react-native-css-interop`'s peer deps), so changes to these config files need a native rebuild (`npm run android`), not just a JS reload.
+
+**Known gotcha:** in `src/components/GifItem.tsx`, the outer `View` that acts as the row root for the `FlatList` in `GifListScreen.tsx` intentionally uses plain `StyleSheet` (`styles.container`), not `className`. NativeWind resolves `className` styles one render after the initial paint; `FlatList` measures and caches each cell's height on that first paint, and doesn't reliably re-measure when the "real" style lands a moment later — so a row-root `View` styled with `className` (e.g. `flex-1`) collapses to a sliver. Confirmed by testing `className="flex-1 m-1"` on that specific `View` in isolation. This only affects the row-root element of a virtualized list; the `Image` inside it, and everything elsewhere in the screen (search bar, static containers), use `className` fine. Rule of thumb: keep the direct child rendered by `renderItem` in a `FlatList`/`VirtualizedList` on plain `StyleSheet`; `className` is safe everywhere else, including on that same row's descendants.

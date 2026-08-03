@@ -14,6 +14,7 @@ function GifItemComponent({ gif }: Props) {
     <View style={styles.container}>
       <Image
         source={{ uri: url }}
+        className="rounded-lg bg-[#e1e1e1]"
         style={[styles.image, { aspectRatio }]}
         resizeMode="cover"
       />
@@ -30,7 +31,5 @@ const styles = StyleSheet.create({
   },
   image: {
     width: '100%',
-    borderRadius: 8,
-    backgroundColor: '#e1e1e1',
   },
 });
