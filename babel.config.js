@@ -3,14 +3,5 @@ module.exports = {
     ['module:@react-native/babel-preset', { jsxImportSource: 'nativewind' }],
     'nativewind/babel',
   ],
-  plugins: [
-    [
-      'module:react-native-dotenv',
-      {
-        moduleName: '@env',
-        path: '.env',
-      },
-    ],
-    'react-native-worklets/plugin',
-  ],
+  plugins: ['react-native-worklets/plugin'],
 };

@@ -1,4 +1,3 @@
-import { GIPHY_API_KEY } from '@env';
 import { GiphyGif } from '../types/giphy.model';
 
 interface GiphyTrendingResponse {
@@ -6,6 +5,10 @@ interface GiphyTrendingResponse {
 }
 
 const GIPHY_BASE_URL = 'https://api.giphy.com/v1/gifs';
+// Public demo key so the app runs with zero setup after cloning. Swap for
+// your own free key from https://developers.giphy.com/dashboard/ if you hit
+// rate limits or plan to ship this beyond a demo.
+const GIPHY_API_KEY = 'ruY1mGXBF899IB33ZU3BCgI37ov19bhW';
 
 async function fetchGifs(
   endpoint: string,
