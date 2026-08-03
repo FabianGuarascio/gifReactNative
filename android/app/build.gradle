@@ -116,4 +116,8 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+
+    // Animated GIF support for the Image component (not included by default)
+    // https://reactnative.dev/docs/image#gif-and-webp-support-on-android
+    implementation("com.facebook.fresco:animated-gif:3.6.0")
 }

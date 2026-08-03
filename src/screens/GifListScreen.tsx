@@ -10,7 +10,7 @@ import { GifItem } from '../components/GifItem';
 import { useGifs } from '../hooks/useGifs';
 import { GiphyGif } from '../types/giphy.model';
 
-const NUM_COLUMNS = 2;
+const NUM_COLUMNS = 1;
 
 export function GifListScreen() {
   const { gifs, loading, loadingMore, error, loadMore } = useGifs();
@@ -36,6 +36,7 @@ export function GifListScreen() {
 
   return (
     <FlatList
+      style={styles.list}
       data={gifs}
       keyExtractor={(item: GiphyGif) => item.id}
       renderItem={({ item }) => <GifItem gif={item} />}
@@ -67,6 +68,9 @@ const styles = StyleSheet.create({
   retryText: {
     color: '#2980b9',
     fontWeight: '600',
+  },
+  list: {
+    flex: 1,
   },
   listContent: {
     padding: 4,

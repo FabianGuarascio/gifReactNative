@@ -25,8 +25,8 @@ Plan para reemplazar la pantalla de bienvenida por defecto con un listado de GIF
 - [x] Estado de carga inicial (spinner de pantalla completa) y estado de error con reintento.
 
 ## 5. Integración
-- [ ] Reemplazar `NewAppScreen` en `App.tsx` por `GifListScreen`.
-- [ ] Probar en el emulador Android: scroll, carga de más páginas, estados de error (ej. sin conexión).
+- [x] Reemplazar `NewAppScreen` en `App.tsx` por `GifListScreen`.
+- [x] Probar en el emulador Android: scroll, carga de más páginas, estados de error (ej. sin conexión).
 
 ## Fuera de alcance (por ahora)
 - Búsqueda de GIFs (solo trending).
